@@ -1,4 +1,6 @@
-const allowedEvents = ['No respetó la señal de pare', 'Pasó el semáforo en rojo', 'Giro contrario a la ruta indicada']
+import { EVENT_NAMES } from '@/components/simulator/drive'
+
+const allowedEvents: readonly string[] = EVENT_NAMES
 
 const SYSTEM_PROMPT =
   'Eres un instructor de conducción. Responde en español, con tono amable y práctico. Basándote únicamente en los datos, da un breve balance y hasta tres recomendaciones concretas. No inventes incidentes, no sugieras que esto es una evaluación oficial, y si no hay infracciones aclara que solo se evaluaron los eventos del simulador. Usa texto plano y párrafos breves.'
