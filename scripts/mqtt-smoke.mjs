@@ -1,10 +1,10 @@
 // Prueba de humo del broker: publica por TCP (como el ESP32) y espera el mensaje por WSS (como el navegador).
-// Uso: pnpm test:mqtt   (lee .env.local: NEXT_PUBLIC_MQTT_URL/USER/PASS/DEVICE y MQTT_TCP_URL)
+// Uso: pnpm test:mqtt   (lee .env: NEXT_PUBLIC_MQTT_URL/USER/PASS/DEVICE y MQTT_TCP_URL)
 import mqtt from 'mqtt'
 
 const { NEXT_PUBLIC_MQTT_URL: wsUrl, NEXT_PUBLIC_MQTT_USER: username, NEXT_PUBLIC_MQTT_PASS: password, MQTT_TCP_URL: tcpUrl } = process.env
 const device = process.env.NEXT_PUBLIC_MQTT_DEVICE || 'esp32-01'
-if (!wsUrl || !tcpUrl) { console.error('Faltan NEXT_PUBLIC_MQTT_URL o MQTT_TCP_URL en .env.local'); process.exit(2) }
+if (!wsUrl || !tcpUrl) { console.error('Faltan NEXT_PUBLIC_MQTT_URL o MQTT_TCP_URL en .env'); process.exit(2) }
 
 const topic = `simulador/${device}/comando`
 const payload = JSON.stringify({ action: 'ENCENDER', smoke: Date.now() })
