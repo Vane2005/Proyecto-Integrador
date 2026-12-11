@@ -1,5 +1,6 @@
 name: Build
 
+# Railway ("Wait for CI") despliega main solo cuando todos estos jobs pasan.
 on:
   push:
     branches: [main]
@@ -19,4 +20,20 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
+      - run: pnpm test
       - run: pnpm build
+
+  firmware-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mqtt-esp32
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install platformio
+      - run: pio test -e native
